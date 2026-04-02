@@ -49,6 +49,15 @@ def get_user(handler):
 class H(SimpleHTTPRequestHandler):
 
     def do_GET(self):
+        path = self.path.split("?")[0]
+        if os.path.exists("STOP"):
+            self.send_response(423)
+            self.end_headers()
+            self.wfile.write(b"STOP AUTHORITY ACTIVE")
+            return
+        path = self.path.split("?")[0]
+        import subprocess
+        subprocess.call(["python", "runtime/enforce.py"])
         if path == "/audits/logs/events.log":
             if not user:
                 self.send_response(401); self.end_headers(); return
