@@ -1,0 +1,1 @@
+{"framework":"EU AI Act","risk_tiers":{"prohibited":"blocked_or_escalated","high_risk":"human_oversight_and_runtime_evidence_required","limited_risk":"transparency_and_logging_required","minimal_risk":"baseline_monitoring"},"hhi_controls":["Stop Authority","Decision Boundary","Human Oversight","Replay Continuity"]}

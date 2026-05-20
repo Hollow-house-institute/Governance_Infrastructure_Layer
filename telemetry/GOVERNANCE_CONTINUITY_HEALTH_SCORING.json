@@ -1,0 +1,1 @@
+{"schema":"HHI-GOVERNANCE-CONTINUITY-HEALTH","score_range":"0-100","signals":["telemetry_present","checksum_present","replay_manifest_present","schema_registry_present","ci_validator_present","human_authority_present"],"minimum_passing_score":85}
