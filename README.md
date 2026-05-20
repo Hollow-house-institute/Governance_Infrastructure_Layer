@@ -78,3 +78,11 @@ No rights are granted beyond those explicitly defined.
 ## Enforcement Statement
 
 Authority is enforced through explicit Decision Boundaries, escalation thresholds, and Stop Authority conditions.
+
+---
+
+## HHI Governed Authorship
+
+![Provenance](https://img.shields.io/badge/HHI-Governed_Authorship-black)
+
+This artifact follows the HHI governed authorship pattern: human-origin meaning, AI-executed structure, drift-free.
