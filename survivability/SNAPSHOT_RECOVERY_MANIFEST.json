@@ -1,0 +1,1 @@
+{"schema":"HHI-SNAPSHOT-RECOVERY-MANIFEST","required":["repo","commit","tag","checksum_manifest","replay_manifest","telemetry_log","recovery_status"],"recovery_status":"template"}

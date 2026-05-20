@@ -1,0 +1,1 @@
+{"framework":"NIST AI RMF","functions":{"GOVERN":"governance_authority_and_accountability","MAP":"context_and_risk_mapping","MEASURE":"runtime_telemetry_and_behavioral_drift","MANAGE":"intervention_stop_authority_and_continuous_assurance"},"hhi_controls":["Governance Telemetry","Decision Boundary","Stop Authority","Behavioral Drift"]}
