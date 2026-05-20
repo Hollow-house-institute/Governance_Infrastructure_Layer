@@ -1,0 +1,10 @@
+{
+  "HHI-CTRL-001": {
+    "control": "Decision Boundary Enforcement",
+    "nist_ai_rmf": [],
+    "iso_iec_42001": [],
+    "eu_ai_act": [],
+    "hhi_term": "Decision Boundary",
+    "evidence_required": ["telemetry", "decision_log", "runtime_status"]
+  }
+}
