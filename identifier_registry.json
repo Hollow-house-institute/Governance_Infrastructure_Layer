@@ -1,1 +1,7 @@
-{"HHI-CTRL-001":"Decision Boundary Enforcement","HHI-TERM-001":"Behavioral Drift"}
+{
+  "canonical_sources": {
+    "github": "https://github.com/Hollow-house-institute",
+    "doi": "https://doi.org/10.5281/zenodo.20044740",
+    "orcid": "https://orcid.org/0009-0009-4806-1949"
+  }
+}
