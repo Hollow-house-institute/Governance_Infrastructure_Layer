@@ -1,0 +1,1 @@
+{"schema":"HHI-SIEM-EXPORT","format":"jsonl","required_fields":["event_id","timestamp","actor","action","outcome","evidence_hash","runtime_source"]}

@@ -1,0 +1,11 @@
+name: governance-runtime-validators
+on: [push,pull_request]
+jobs:
+  validate-governance-runtime:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: bash validators/standards_inheritance_validator.sh
+      - run: bash validators/terminology_drift_validator.sh
+      - run: test -f replay/REPLAY_CONTINUITY_MANIFEST.json
+      - run: test -f siem/SIEM_EXPORT_SCHEMA.json
