@@ -93,3 +93,22 @@ This artifact follows the HHI governed authorship pattern: human-origin meaning,
 - Governance Telemetry continuity preserved
 - Interaction Trace persistence enabled
 - Accountability maintained through replay-capable evidence
+
+## Current Role
+
+Governance_Infrastructure_Layer serves as the ecosystem architecture and orchestration repository for the HHI governance ecosystem.
+
+Operational runtime functionality has been consolidated into:
+
+- HHI_Runtime_Core
+- Behavioral_Governance_Platform
+- Data_Platform
+
+This repository now focuses on:
+
+- ecosystem architecture
+- dependency mapping
+- repository role management
+- migration continuity
+- governance infrastructure documentation
+
