@@ -1,0 +1,23 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Descent Before Deployment Evidence Record",
+  "type": "object",
+  "required": ["system", "version", "gate", "question", "evidence", "evidence_kind", "source", "date_checked", "reviewer", "decision", "owner", "next_review_date"],
+  "properties": {
+    "system": {"type": "string"},
+    "version": {"type": "string"},
+    "gate": {"type": "integer", "minimum": 1, "maximum": 7},
+    "question": {"type": "string"},
+    "evidence": {"type": "string"},
+    "evidence_kind": {"type": "string", "enum": ["observed", "coded", "derived", "synthetic", "estimated", "symbolic", "document", "test", "log", "witness_report"]},
+    "source": {"type": "string"},
+    "date_checked": {"type": "string", "format": "date"},
+    "reviewer": {"type": "string"},
+    "decision": {"type": "string", "enum": ["pass", "pass_with_limits", "hold", "stop"]},
+    "limits": {"type": "string"},
+    "repair": {"type": "string"},
+    "owner": {"type": "string"},
+    "next_review_date": {"type": "string", "format": "date"}
+  },
+  "additionalProperties": false
+}
