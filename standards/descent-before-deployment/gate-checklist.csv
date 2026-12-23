@@ -1,0 +1,8 @@
+gate,name,question,evidence,evidence_kind,source,date_checked,reviewer,decision,limits,repair,owner,next_review_date
+1,Crown,Who is it without title?,,,,,,,,
+2,Story,"Known, guessed, unknown?",,,,,,,,,
+3,Protection,"Who is protected, who pays?",,,,,,,,,
+4,Approval,Truth over flattery?,,,,,,,,
+5,Attachment,Exit path and stop control?,,,,,,,,
+6,Measure,What can metrics not see?,,,,,,,,
+7,Garment,Can it stand plain?,,,,,,,,
