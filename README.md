@@ -1,114 +1,64 @@
 # Governance Infrastructure Layer
 
-## Purpose
+### AI systems drift. This repo shows how to catch drift, stop harm, and prove what happened.
 
-Execution-time governance layer with telemetry, audit controls, maturity model, and enterprise-ready governance architecture. Prevents Behavioral Drift, Governance Drift, Decision Substitution, and Escalation Decay through Continuous Assurance and Longitudinal Accountability.
+By Amy Pierce Bui (Tokyo), behavioral data architect.
 
-## Governance Layer
+## The obvious problem
 
-Governance (HHI_GOV_01 aligned)
+AI can sound right while its behavior moves away from its rules. Policy written before launch does not control behavior during execution. Logs written after failure do not prevent the next failure. A dashboard score does not tell an affected person who is accountable.
 
-## What This System Does
+The missing layer is governance at execution time: observe behavior, evaluate the decision boundary, escalate when a threshold is crossed, stop when severity requires it, and record evidence a human can replay.
 
-A real-time governance system that converts behavioral input into enforceable control decisions.
+## The answer in one line
 
-### Detection
-- Behavioral Drift is measured from runtime signals
+**Human authority is final authority, and behavior must leave replayable evidence.**
 
-### Evaluation
-- Decision Boundary determines whether execution continues
+Time turns behavior into infrastructure. Behavior is the most honest data there is.
 
-### Escalation
-- If Intervention Threshold is crossed, Escalation becomes active and non-optional
+## How it works
 
-### Enforcement
-- If severity is critical, Stop Authority halts execution
+1. **Observe.** Capture runtime signals and interaction traces.
+2. **Evaluate.** Compare behavior with the decision boundary.
+3. **Escalate.** When the intervention threshold is crossed, escalation is active and non-optional.
+4. **Stop.** When severity is critical, stop authority halts execution.
+5. **Account.** Execution resumes only after an accountable human is recorded and resolution is validated.
+6. **Replay.** Evidence stays available for audit, repair, and longitudinal review.
 
-### Accountability
-- Execution resumes only after accountable actor is recorded and resolution is validated
+## Start here
 
-## Core Principle
+- New visitor: read [START_HERE.md](START_HERE.md) for the five-minute path.
+- Executive or buyer: read [PROBLEM_AND_SOLUTION.md](PROBLEM_AND_SOLUTION.md).
+- Auditor or engineer: read [standards/descent-before-deployment/STANDARD.md](standards/descent-before-deployment/STANDARD.md) and the [audit sheet](standards/descent-before-deployment/AUDIT_SHEET.md).
+- After a failure: use the [incident descent review](standards/descent-before-deployment/INCIDENT_DESCENT_REVIEW.md) and [witness before repair protocol](standards/descent-before-deployment/WITNESS_BEFORE_REPAIR.md).
+- Lost in the ecosystem: use [REPO_MAP.md](REPO_MAP.md), one job per repo.
 
-**Time turns behavior into infrastructure.**  
-**Behavior is the most honest data there is.**
+## What this repo is
 
-This is not monitoring. This is control. This is Execution-Time Governance. This is Governance as Infrastructure.
+This is the canonical architecture and orchestration repo for Hollow House Institute governance infrastructure. It defines the governance layer, decision boundaries, escalation logic, evidence expectations, and how the wider HHI ecosystem fits together.
 
-## Authority & Canonical References
+## What this repo is not
 
-Canonical Source:
-https://github.com/Hollow-house-institute/Hollow_House_Standards_Library
+This repo is not a claim that every runtime component is live, certified, or independently audited. Runtime, platform, dataset, and standards work live in their own repos and must be evaluated on their own evidence. Public claims must match verified behavior.
 
-Governance Standard:
-https://github.com/Hollow-house-institute/HHI_GOV_01
+## Governance rules
 
-SYSTEM MAP:
-https://github.com/Hollow-house-institute/HHI_GOV_01/blob/main/SYSTEM_MAP.md
+- Governance must be operational, observable, auditable, and accountable.
+- Known, guessed, and unknown stay separated.
+- Derived or synthetic material is never presented as observed human data.
+- Witness comes before repair.
+- No system passes by title, brand, intention, or confidence alone.
 
-DOI:
-https://doi.org/10.5281/zenodo.18615600
+## Canonical references
 
-ORCID:
-https://orcid.org/0009-0009-4806-1949
-
-<!-- HHI_AUTHORITY_BLOCK_START -->
-## Authority & Canonical References
-
-Canonical Source: https://github.com/Hollow-house-institute/Hollow_House_Standards_Library
-
-Governance Standard: https://github.com/Hollow-house-institute/HHI_GOV_01
-
-SYSTEM MAP: https://github.com/Hollow-house-institute/HHI_GOV_01/blob/main/SYSTEM_MAP.md
-
-DOI: https://doi.org/10.5281/zenodo.18615600
-
-ORCID: https://orcid.org/0009-0009-4806-1949
-
-Glossary Version: v1.3.0
-<!-- HHI_AUTHORITY_BLOCK_END -->
+- Standards library: https://github.com/Hollow-house-institute/Hollow_House_Standards_Library
+- Governance standard: https://github.com/Hollow-house-institute/HHI_GOV_01
+- System map: https://github.com/Hollow-house-institute/HHI_GOV_01/blob/main/SYSTEM_MAP.md
+- DOI: https://doi.org/10.5281/zenodo.18615600
+- ORCID: https://orcid.org/0009-0009-4806-1949
 
 ## License
 
-This repository is governed under the Hollow House Institute Master License Suite (HHI-MLS).
-
-https://github.com/Hollow-house-institute/Master_License_Suite
+This repository is governed under the Hollow House Institute Master License Suite (HHI-MLS): https://github.com/Hollow-house-institute/Master_License_Suite
 
 No rights are granted beyond those explicitly defined.
-
-## Enforcement Statement
-
-Authority is enforced through explicit Decision Boundaries, escalation thresholds, and Stop Authority conditions.
-
----
-
-## HHI Governed Authorship
-
-![Provenance](https://img.shields.io/badge/HHI-Governed_Authorship-black)
-
-This artifact follows the HHI governed authorship pattern: human-origin meaning, AI-executed structure, drift-free.
-
-## Governance Enforcement
-- Decision Boundary enforcement active
-- Execution-Time Governance runtime enabled
-- Governance Telemetry continuity preserved
-- Interaction Trace persistence enabled
-- Accountability maintained through replay-capable evidence
-
-## Current Role
-
-Governance_Infrastructure_Layer serves as the ecosystem architecture and orchestration repository for the HHI governance ecosystem.
-
-Operational runtime functionality has been consolidated into:
-
-- HHI_Runtime_Core
-- Behavioral_Governance_Platform
-- Data_Platform
-
-This repository now focuses on:
-
-- ecosystem architecture
-- dependency mapping
-- repository role management
-- migration continuity
-- governance infrastructure documentation
-
