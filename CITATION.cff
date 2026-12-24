@@ -1,0 +1,8 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite it as below."
+title: "Governance Infrastructure Layer"
+authors:
+  - family-names: "Bui"
+    given-names: "Amy Pierce"
+    alias: "Tokyo"
+repository-code: "https://github.com/Hollow-house-institute/Governance_Infrastructure_Layer"
