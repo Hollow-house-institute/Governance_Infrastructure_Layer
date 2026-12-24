@@ -1,6 +1,6 @@
 # Governance Infrastructure Layer
 
-### AI systems drift. This repo shows how to catch drift, stop harm, and prove what happened.
+### AI systems drift. This is how humans get back control: catch drift, stop harm, and prove what happened.
 
 By Amy Pierce Bui (Tokyo), behavioral data architect.
 
@@ -27,7 +27,7 @@ Time turns behavior into infrastructure. Behavior is the most honest data there 
 
 ## Start here
 
-- New visitor: read [START_HERE.md](START_HERE.md) for the five-minute path.
+- New visitor: read [HOW_TO_GET_CONTROL_OF_AI.md](HOW_TO_GET_CONTROL_OF_AI.md), then [START_HERE.md](START_HERE.md) for the five-minute path.
 - Executive or buyer: read [PROBLEM_AND_SOLUTION.md](PROBLEM_AND_SOLUTION.md).
 - Auditor or engineer: read [standards/descent-before-deployment/STANDARD.md](standards/descent-before-deployment/STANDARD.md) and the [audit sheet](standards/descent-before-deployment/AUDIT_SHEET.md).
 - After a failure: use the [incident descent review](standards/descent-before-deployment/INCIDENT_DESCENT_REVIEW.md) and [witness before repair protocol](standards/descent-before-deployment/WITNESS_BEFORE_REPAIR.md).
