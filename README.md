@@ -25,6 +25,26 @@ Time turns behavior into infrastructure. Behavior is the most honest data there 
 5. **Account.** Execution resumes only after an accountable human is recorded and resolution is validated.
 6. **Replay.** Evidence stays available for audit, repair, and longitudinal review.
 
+## Execution-Time Governance
+
+Execution-Time Governance evaluates behavior before, during, and after AI or operational execution. It turns policy into enforceable intervention, stop, restoration, and evidence conditions at runtime.
+
+## Decision Boundary
+
+A Decision Boundary determines whether execution may continue, requires escalation, or must stop. Crossing a boundary without a valid human decision, intervention, or stop response is a governance failure.
+
+## Interaction Trace
+
+An Interaction Trace preserves the decisions, actions, signals, and outcomes needed to replay an incident. Evidence must remain attributable and usable after the triggering interaction ends.
+
+## Governance Telemetry
+
+Governance Telemetry records runtime health and control events, including drift, escalation, stop authority, accountability, and longitudinal evidence. Telemetry supports continuous assurance and must not replace enforceable control.
+
+## Accountability
+
+Accountability binds an action or resolution to a specific responsible human. Missing, ambiguous, or diffused accountability prevents restoration and leaves the system in an unresolved governance state.
+
 ## Start here
 
 - New visitor: read [HOW_TO_GET_CONTROL_OF_AI.md](HOW_TO_GET_CONTROL_OF_AI.md), then [START_HERE.md](START_HERE.md) for the five-minute path.
