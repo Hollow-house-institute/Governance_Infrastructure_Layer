@@ -25,6 +25,25 @@ Time turns behavior into infrastructure. Behavior is the most honest data there 
 5. **Account.** Execution resumes only after an accountable human is recorded and resolution is validated.
 6. **Replay.** Evidence stays available for audit, repair, and longitudinal review.
 
+## Decision Boundary
+
+Behavior is evaluated against a declared boundary before authority is exercised or escalated.
+
+## Execution-Time Governance
+
+Governance decisions occur during execution, with observable enforcement, escalation, and stop behavior.
+
+## Governance Telemetry
+
+Governance activity produces replayable telemetry for stability, authority alignment, language symmetry, and drift review.
+
+## Interaction Trace
+
+Material governance decisions and intervening actions must remain attributable to the interaction that produced them.
+
+## Accountability
+
+Accountability requires an identified human authority, documented resolution, and evidence available for later review.
 ## Core governance concepts
 
 - **Decision Boundary:** The governed limit used to evaluate runtime behavior.
