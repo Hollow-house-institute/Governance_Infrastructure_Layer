@@ -20,6 +20,7 @@ jobs:
 
       - name: Generate Telemetry
         run: |
+          mkdir -p telemetry
           echo "timestamp: $(date -u)" > telemetry/metrics.log
           echo "governance_stability_index: 1" >> telemetry/metrics.log
           echo "authority_alignment_score: 1" >> telemetry/metrics.log
