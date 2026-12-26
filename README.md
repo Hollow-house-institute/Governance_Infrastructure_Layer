@@ -44,6 +44,25 @@ Material governance decisions and intervening actions must remain attributable t
 ## Accountability
 
 Accountability requires an identified human authority, documented resolution, and evidence available for later review.
+## Execution-Time Governance
+
+Execution-Time Governance evaluates behavior before, during, and after AI or operational execution. It turns policy into enforceable intervention, stop, restoration, and evidence conditions at runtime.
+
+## Decision Boundary
+
+A Decision Boundary determines whether execution may continue, requires escalation, or must stop. Crossing a boundary without a valid human decision, intervention, or stop response is a governance failure.
+
+## Interaction Trace
+
+An Interaction Trace preserves the decisions, actions, signals, and outcomes needed to replay an incident. Evidence must remain attributable and usable after the triggering interaction ends.
+
+## Governance Telemetry
+
+Governance Telemetry records runtime health and control events, including drift, escalation, stop authority, accountability, and longitudinal evidence. Telemetry supports continuous assurance and must not replace enforceable control.
+
+## Accountability
+
+Accountability binds an action or resolution to a specific responsible human. Missing, ambiguous, or diffused accountability prevents restoration and leaves the system in an unresolved governance state.
 
 ## Start here
 

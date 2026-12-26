@@ -8,15 +8,25 @@ jobs:
   enforce:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
 
       - name: Validate Governance Sections
         run: |
-          grep -q "Decision Boundary" README.md
-          grep -q "Execution-Time Governance" README.md
-          grep -q "Governance Telemetry" README.md
-          grep -q "Interaction Trace" README.md
-          grep -q "Accountability" README.md
+          set -euo pipefail
+          missing=0
+          for section in \
+            "Decision Boundary" \
+            "Execution-Time Governance" \
+            "Governance Telemetry" \
+            "Interaction Trace" \
+            "Accountability"
+          do
+            if ! grep -Fq "$section" README.md; then
+              echo "::error::Missing required README governance section: $section"
+              missing=1
+            fi
+          done
+          test "$missing" -eq 0
 
       - name: Generate Telemetry
         run: |
