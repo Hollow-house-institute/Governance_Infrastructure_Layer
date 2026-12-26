@@ -9,7 +9,7 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
 
       - name: Setup runtime dirs
         run: |
@@ -24,13 +24,13 @@ jobs:
           bash governance/enforcement/thresholds.sh
 
       - name: Upload Telemetry Artifacts
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v5
         with:
           name: governance-telemetry
           path: telemetry/
 
       - name: Upload Logs
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v5
         with:
           name: governance-logs
           path: runtime/logs/
