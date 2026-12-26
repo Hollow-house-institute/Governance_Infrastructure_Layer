@@ -25,6 +25,13 @@ Time turns behavior into infrastructure. Behavior is the most honest data there 
 5. **Account.** Execution resumes only after an accountable human is recorded and resolution is validated.
 6. **Replay.** Evidence stays available for audit, repair, and longitudinal review.
 
+## Core governance concepts
+
+- **Decision Boundary:** The governed limit used to evaluate runtime behavior.
+- **Execution-Time Governance:** Governance that operates while AI behavior is in progress.
+- **Governance Telemetry:** Evidence signals that record and report governance decisions.
+- **Interaction Trace:** Replayable records of interactions and their governance outcomes.
+- **Accountability:** The human ownership and authority recorded for governed decisions.
 ## Execution-Time Governance
 
 Execution-Time Governance evaluates behavior before, during, and after AI or operational execution. It turns policy into enforceable intervention, stop, restoration, and evidence conditions at runtime.
