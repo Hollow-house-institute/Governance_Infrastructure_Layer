@@ -6,7 +6,7 @@ Status: Sandbox CI evidence. Not certification, not live enforcement, not produc
 
 ## What runs
 
-GitHub Actions workflow `.github/workflows/governance-tests.yml` runs on push to main, pull request, weekly Friday schedule, and manual dispatch. It runs `tests/test_governance_controls.py` with Python standard library only. No secrets. Permissions are contents read only. No external send, delete, or spend: prohibited actions exist only as labels the sandbox executor refuses.
+GitHub Actions workflow `.github/workflows/governance-tests.yml` is prepared to run on push to main, pull request, weekly Friday schedule, and manual dispatch. Status December 27, 2026: tests and this doc are pushed; the workflow file itself is pending manual add by Tokyo because the GitHub App integration returned 403 on workflow files. Until that file lands, no GitHub CI run of these tests has happened. Local run December 27, 2026: 7 tests passed. It runs `tests/test_governance_controls.py` with Python standard library only. No secrets. Permissions are contents read only. No external send, delete, or spend: prohibited actions exist only as labels the sandbox executor refuses.
 
 ## Seven controls tested
 
