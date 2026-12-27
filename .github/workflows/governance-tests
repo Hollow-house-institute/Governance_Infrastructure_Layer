@@ -1,0 +1,34 @@
+name: governance-tests
+
+# HHI seven-control governance tests. Sandbox only, no secrets,
+# no external send/delete/spend. Human authority is final authority.
+on:
+  push:
+    branches: [main]
+  pull_request:
+  schedule:
+    # Weekly, Friday 21:05 UTC (about 3:05pm America/Chicago standard time)
+    - cron: "5 21 * * 5"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  governance-controls:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Run seven-control governance tests
+        run: python -m unittest discover -s tests -v
+      - name: Upload sandbox evidence
+        if: always()
+        uses: actions/upload-artifact@v5
+        with:
+          name: governance-ci-evidence
+          path: ci-evidence.json
+          if-no-files-found: ignore
