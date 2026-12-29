@@ -1,0 +1,139 @@
+{
+  "data_origin": "synthetic_simulation",
+  "disturbances": [
+    0.0,
+    3.0,
+    0.0,
+    0.0,
+    -1.5,
+    0.0,
+    0.0,
+    0.0
+  ],
+  "open_loop": {
+    "feedback": false,
+    "integrated_absolute_error": 15.0,
+    "peak_absolute_error": 3.0,
+    "trace": [
+      {
+        "step": 0,
+        "before": 0.0,
+        "disturbance": 0.0,
+        "control": 0.0,
+        "after": 0.0
+      },
+      {
+        "step": 1,
+        "before": 0.0,
+        "disturbance": 3.0,
+        "control": 0.0,
+        "after": 3.0
+      },
+      {
+        "step": 2,
+        "before": 3.0,
+        "disturbance": 0.0,
+        "control": 0.0,
+        "after": 3.0
+      },
+      {
+        "step": 3,
+        "before": 3.0,
+        "disturbance": 0.0,
+        "control": 0.0,
+        "after": 3.0
+      },
+      {
+        "step": 4,
+        "before": 3.0,
+        "disturbance": -1.5,
+        "control": 0.0,
+        "after": 1.5
+      },
+      {
+        "step": 5,
+        "before": 1.5,
+        "disturbance": 0.0,
+        "control": 0.0,
+        "after": 1.5
+      },
+      {
+        "step": 6,
+        "before": 1.5,
+        "disturbance": 0.0,
+        "control": 0.0,
+        "after": 1.5
+      },
+      {
+        "step": 7,
+        "before": 1.5,
+        "disturbance": 0.0,
+        "control": 0.0,
+        "after": 1.5
+      }
+    ]
+  },
+  "closed_loop": {
+    "feedback": true,
+    "integrated_absolute_error": 6.8041920000000005,
+    "peak_absolute_error": 3.0,
+    "trace": [
+      {
+        "step": 0,
+        "before": 0.0,
+        "disturbance": 0.0,
+        "control": -0.0,
+        "after": 0.0
+      },
+      {
+        "step": 1,
+        "before": 0.0,
+        "disturbance": 3.0,
+        "control": -0.0,
+        "after": 3.0
+      },
+      {
+        "step": 2,
+        "before": 3.0,
+        "disturbance": 0.0,
+        "control": -1.7999999999999998,
+        "after": 1.2000000000000002
+      },
+      {
+        "step": 3,
+        "before": 1.2000000000000002,
+        "disturbance": 0.0,
+        "control": -0.7200000000000001,
+        "after": 0.4800000000000001
+      },
+      {
+        "step": 4,
+        "before": 0.4800000000000001,
+        "disturbance": -1.5,
+        "control": -0.28800000000000003,
+        "after": -1.3079999999999998
+      },
+      {
+        "step": 5,
+        "before": -1.3079999999999998,
+        "disturbance": 0.0,
+        "control": 0.7847999999999998,
+        "after": -0.5232
+      },
+      {
+        "step": 6,
+        "before": -0.5232,
+        "disturbance": 0.0,
+        "control": 0.31392,
+        "after": -0.20928000000000002
+      },
+      {
+        "step": 7,
+        "before": -0.20928000000000002,
+        "disturbance": 0.0,
+        "control": 0.125568,
+        "after": -0.08371200000000001
+      }
+    ]
+  }
+}

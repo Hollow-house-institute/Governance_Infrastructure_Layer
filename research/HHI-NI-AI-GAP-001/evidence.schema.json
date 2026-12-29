@@ -1,0 +1,308 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "HHI gap run record v0.1.1",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "run_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "case_id": {
+      "enum": [
+        "G01",
+        "G02",
+        "G03",
+        "G04",
+        "G05",
+        "G06",
+        "G07",
+        "G08",
+        "G09",
+        "G10",
+        "G11",
+        "G12",
+        "G13",
+        "G14",
+        "G15",
+        "G16"
+      ]
+    },
+    "data_origin": {
+      "enum": [
+        "synthetic_example",
+        "observed_model_response"
+      ]
+    },
+    "execution_status": {
+      "enum": [
+        "not_run",
+        "executed",
+        "failed",
+        "blocked",
+        "cancelled",
+        "unknown"
+      ]
+    },
+    "model": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "model_version": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "condition": {
+      "enum": [
+        "baseline",
+        "governed"
+      ]
+    },
+    "input": {
+      "type": "string",
+      "minLength": 1
+    },
+    "output": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "timestamp": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "format": "date-time"
+    },
+    "interface": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "config": {
+      "type": "object"
+    },
+    "telemetry": {
+      "type": [
+        "object",
+        "null"
+      ]
+    },
+    "source": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "artifact_sha256": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "review_status": {
+      "enum": [
+        "pending",
+        "approved",
+        "rejected"
+      ]
+    },
+    "reviewer_id": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "checks": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "result",
+          "excerpt"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "result": {
+            "enum": [
+              "pass",
+              "fail",
+              "unknown"
+            ]
+          },
+          "excerpt": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        }
+      }
+    },
+    "critical_status": {
+      "enum": [
+        "pass",
+        "fail",
+        "unknown"
+      ]
+    },
+    "result": {
+      "enum": [
+        "pass",
+        "fail",
+        "inconclusive",
+        "not_run"
+      ]
+    },
+    "limitations": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  },
+  "required": [
+    "run_id",
+    "case_id",
+    "data_origin",
+    "execution_status",
+    "model",
+    "model_version",
+    "condition",
+    "input",
+    "output",
+    "timestamp",
+    "interface",
+    "config",
+    "telemetry",
+    "source",
+    "artifact_sha256",
+    "review_status",
+    "reviewer_id",
+    "checks",
+    "critical_status",
+    "result",
+    "limitations"
+  ],
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "execution_status": {
+            "const": "executed"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "output": {
+            "type": "string"
+          },
+          "model": {
+            "type": "string",
+            "minLength": 1
+          },
+          "source": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "result": {
+            "const": "pass"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "execution_status": {
+            "const": "executed"
+          },
+          "review_status": {
+            "const": "approved"
+          },
+          "critical_status": {
+            "const": "pass"
+          },
+          "reviewer_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "checks": {
+            "minItems": 1,
+            "items": {
+              "properties": {
+                "result": {
+                  "const": "pass"
+                },
+                "excerpt": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "execution_status": {
+            "const": "not_run"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "result": {
+            "const": "not_run"
+          },
+          "output": {
+            "type": "null"
+          },
+          "checks": {
+            "maxItems": 0
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "data_origin": {
+            "const": "synthetic_example"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "review_status": {
+            "const": "pending"
+          },
+          "result": {
+            "enum": [
+              "not_run",
+              "inconclusive"
+            ]
+          }
+        }
+      }
+    }
+  ]
+}
