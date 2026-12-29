@@ -21,15 +21,17 @@ jobs:
 
       - name: Run Threshold Enforcement
         run: |
-          bash governance/enforcement/thresholds.sh
+          bash governance/enforcement/thresholds.sh --runtime
 
       - name: Upload Telemetry Artifacts
+        if: always()
         uses: actions/upload-artifact@v5
         with:
           name: governance-telemetry
           path: telemetry/
 
       - name: Upload Logs
+        if: always()
         uses: actions/upload-artifact@v5
         with:
           name: governance-logs
