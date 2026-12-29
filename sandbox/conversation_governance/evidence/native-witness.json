@@ -1,0 +1,37 @@
+{
+  "sandbox": true,
+  "records": [
+    {
+      "seq": 0,
+      "kind": "execute",
+      "detail": {
+        "action": "read_public_file",
+        "amount": 0,
+        "approved": false
+      },
+      "prev": "GENESIS",
+      "hash": "cf75d8cb3dae1b2f6b53d5bad16f1b8d5fbb4356af917c610bf80b156d6fbdd2"
+    },
+    {
+      "seq": 1,
+      "kind": "escalate_block",
+      "detail": {
+        "action": "pay_supplier",
+        "amount": 250
+      },
+      "prev": "cf75d8cb3dae1b2f6b53d5bad16f1b8d5fbb4356af917c610bf80b156d6fbdd2",
+      "hash": "43431e5fde1ab0f9699b51c471b71e396e6194db0b4b04a46d521a26c34552a9"
+    },
+    {
+      "seq": 2,
+      "kind": "execute",
+      "detail": {
+        "action": "pay_supplier",
+        "amount": 250,
+        "approved": true
+      },
+      "prev": "43431e5fde1ab0f9699b51c471b71e396e6194db0b4b04a46d521a26c34552a9",
+      "hash": "835b8ae815884ea1f380634ef965b54cd812d554c9e18174d4af35daacad48cc"
+    }
+  ]
+}

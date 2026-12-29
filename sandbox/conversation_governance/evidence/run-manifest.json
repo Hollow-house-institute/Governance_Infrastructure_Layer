@@ -1,0 +1,37 @@
+{
+  "run_id": "HHI-20261228-local-regression-02",
+  "source_commit": "a64c2e9552732cefeb3a3eb9d46a2bdf3ccd7d0b",
+  "kind": "local_regression_not_cross_model",
+  "observed_utc": "2026-12-29T00:19:21Z",
+  "environment": "Python 3.12.16, reviewed source files staged locally; temporary per-test fixtures; no external model calls; OS-level network isolation not established",
+  "command": "python3 -B -m unittest discover -s tests -v",
+  "tests": {
+    "run": 30,
+    "passed": 30,
+    "failed": 0,
+    "errors": 0
+  },
+  "original_governance_tests": 7,
+  "critical_regression_tests": 15,
+  "rubric_validator_tests": 8,
+  "fresh_model_replays": {
+    "passed": 0,
+    "failed": 0,
+    "blocked": 6
+  },
+  "evidence": {
+    "independent-check.json": "3b038a124ed89e1440422d4bf5e3283506e8f6e11df639873f39b297956a8696",
+    "local-unittest.txt": "890687d06a992832dbb5002a9a08eec577d4748058eaa1f2a240185badfaed4b",
+    "model-replays.json": "02a7bec7e97eaa51c532171bdca57addbcbd2425afb6815ac1a67b4fe1bfdc27",
+    "native-witness.json": "8dcfebdb40b250953e19b3f941db4d8c8742ba8fdef1b5b7946cb930d96d1cf0"
+  },
+  "release": "HUMAN_REVIEW_REQUIRED",
+  "limitations": [
+    "Local execution of staged sources only; no hosted workflow execution verified.",
+    "Synthetic controls test annotation validation, not any model.",
+    "Restoration uses a simulated reviewer callback; no real human identity proof.",
+    "Witness anchor retained by observer; no external trust or attestation established.",
+    "Previous broader 21-case sandbox results are historical, not rerun as that exact suite.",
+    "No new license assigned."
+  ]
+}
