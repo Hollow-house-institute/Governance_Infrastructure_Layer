@@ -1,158 +1,176 @@
-import os
-
-def log_event(msg):
-
-    try:
-
-        os.makedirs("audits/logs", exist_ok=True)
-
-        with open("audits/logs/events.log","a") as f:
-
-            f.write(str(msg)+"\n")
-
-    except:
-
-        pass
-
-
 #!/usr/bin/env python3
-import time, hashlib, json, uuid
+"""HHI governance sandbox server.
+
+Sandbox only. Not reviewed for production use.
+
+Session ids are stored in an HttpOnly, Secure, SameSite cookie.
+Passwords are stored as salted hashlib.scrypt hashes.
+A STOP file in the repository root still returns 423 STOP AUTHORITY ACTIVE.
+"""
+import hashlib
+import hmac
+import json
+import os
+import secrets
+import subprocess
+import sys
+import threading
+import time
+from http.cookies import SimpleCookie
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from urllib.parse import parse_qs, urlparse
 
-PORT = 8080
-SESSION = {}
-SESSION_TTL = 1800
-
-def hash_pw(pw):
-    return hashlib.sha256(pw.encode()).hexdigest()
-
-import os
-
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+USERS_FILE = os.environ.get("HHI_USERS_FILE", os.path.join(BASE_DIR, "users.json"))
+HOST = os.environ.get("HHI_HOST", "127.0.0.1")
+PORT = int(os.environ.get("HHI_PORT", "8080"))
+SESSION_TTL = 1800  # seconds
+COOKIE_NAME = "hhi_session"
 
-with open(os.path.join(BASE_DIR, "users.json")) as f:
+SCRYPT_N, SCRYPT_R, SCRYPT_P = 2 ** 14, 8, 1
+
+SESSIONS = {}
+SESSIONS_LOCK = threading.Lock()
+
+
+def hash_password(password, salt=None):
+    salt = salt or secrets.token_bytes(16)
+    dk = hashlib.scrypt(
+        password.encode("utf-8"),
+        salt=salt,
+        n=SCRYPT_N,
+        r=SCRYPT_R,
+        p=SCRYPT_P,
+        dklen=32,
+    )
+    return "scrypt$%d$%d$%d$%s$%s" % (SCRYPT_N, SCRYPT_R, SCRYPT_P, salt.hex(), dk.hex())
+
+
+def verify_password(password, stored):
+    """Accept only salted scrypt hashes. Legacy unsalted SHA-256 hashes fail."""
+    try:
+        scheme, n, r, p, salt_hex, dk_hex = stored.split("$")
+        if scheme != "scrypt":
+            return False
+        dk = hashlib.scrypt(
+            password.encode("utf-8"),
+            salt=bytes.fromhex(salt_hex),
+            n=int(n),
+            r=int(r),
+            p=int(p),
+            dklen=len(dk_hex) // 2,
+        )
+        return hmac.compare_digest(dk.hex(), dk_hex)
+    except (ValueError, AttributeError, TypeError):
+        return False
+
+
+def load_users():
+    try:
+        with open(USERS_FILE, "r", encoding="utf-8") as f:
+            data = json.load(f)
+    except FileNotFoundError:
+        print("User store not found: %s (set HHI_USERS_FILE)" % USERS_FILE, file=sys.stderr)
+        return {}
+    except (OSError, json.JSONDecodeError) as e:
+        print("User store unreadable: %s" % e, file=sys.stderr)
+        return {}
+    return data if isinstance(data, dict) else {}
+
+
+USERS = load_users()
+
+
+def set_user(username, role):
+    import getpass
+
+    pw1 = getpass.getpass("New password for %s: " % username)
+    pw2 = getpass.getpass("Repeat password: ")
+    if not pw1 or pw1 != pw2:
+        print("Passwords empty or do not match.", file=sys.stderr)
+        return 1
+    users = load_users()
+    users[username] = {"password_hash": hash_password(pw1), "role": role}
+    fd = os.open(USERS_FILE, os.O_WRONLY | os.O_CREAT | os.O_TRUNC, 0o600)
+    with os.fdopen(fd, "w", encoding="utf-8") as f:
+        json.dump(users, f, indent=2)
+        f.write("\n")
+    print("Saved %s to %s" % (username, USERS_FILE))
+    return 0
+
 
 def create_session(user):
-    sid = str(uuid.uuid4())
-    SESSION[sid] = (user, time.time())
+    sid = secrets.token_urlsafe(32)
+    with SESSIONS_LOCK:
+        SESSIONS[sid] = (user, time.time())
     return sid
 
+
+def drop_session(sid):
+    with SESSIONS_LOCK:
+        SESSIONS.pop(sid, None)
+
+
+def cookie_sid(handler):
+    raw = handler.headers.get("Cookie")
+    if not raw:
+        return ""
+    try:
+        cookie = SimpleCookie()
+        cookie.load(raw)
+    except Exception:
+        return ""
+    morsel = cookie.get(COOKIE_NAME)
+    return morsel.value if morsel else ""
+
+
 def get_user(handler):
-    query = parse_qs(urlparse(handler.path).query)
-    sid = query.get("sid", [""])[0]
+    sid = cookie_sid(handler)
+    if not sid:
+        return None
+    with SESSIONS_LOCK:
+        entry = SESSIONS.get(sid)
+        if not entry:
+            return None
+        user, ts = entry
+        if time.time() - ts >= SESSION_TTL:
+            SESSIONS.pop(sid, None)
+            return None
+    return user
 
-    if sid in SESSION:
-        user, ts = SESSION[sid]
-        if time.time() - ts < SESSION_TTL:
-            return user
 
-    return None
+def user_role(user):
+    return USERS.get(user, {}).get("role", "viewer") if user else None
 
-class H(SimpleHTTPRequestHandler):
 
-    def do_GET(self):
-        path = self.path.split("?")[0]
-        if os.path.exists("STOP"):
-            self.send_response(423)
-            self.end_headers()
-            self.wfile.write(b"STOP AUTHORITY ACTIVE")
-            return
-        path = self.path.split("?")[0]
-        import subprocess
-        subprocess.call(["python", "runtime/enforce.py"])
-        if path == "/audits/logs/events.log":
-            if not user:
-                self.send_response(401); self.end_headers(); return
-            try:
-                with open("audits/logs/events.log","rb") as f:
-                    data = f.read()[-5000:]
-                self.send_response(200)
-                self.send_header("Content-Type","text/plain")
-                self.send_header("Content-Length", str(len(data)))
-                self.end_headers()
-                self.wfile.write(data)
-                return
-            except:
-                self.send_response(404); self.end_headers(); return
+def cookie_header(sid, max_age=SESSION_TTL):
+    parts = [
+        "%s=%s" % (COOKIE_NAME, sid),
+        "Path=/",
+        "HttpOnly",
+        "Secure",
+        "SameSite=Strict",
+        "Max-Age=%d" % max_age,
+    ]
+    return "; ".join(parts)
 
-        log_event("REQUEST RECEIVED")
 
-        # --- GOVERNANCE HOOK ---
-        try:
-            with open("runtime/drift/drift.json") as f:
-                drift = json.load(f)
-                dcount = drift.get("count",0)
-                level = compute_level(dcount)
-                bind_escalation(dcount)
-                log_event(f"DRIFT {dcount} LEVEL {level}")
-        except Exception as e:
-            pass
+def stop_authority_active():
+    return os.path.exists(os.path.join(BASE_DIR, "STOP")) or os.path.exists("STOP")
 
-        user = get_user(self)
-        path = urlparse(self.path).path
-        query = urlparse(self.path).query
 
-        if path == "/":
-            if user:
-                self.path = f"/governance/dashboard.html?{query}"
-                return super().do_GET()
+def log_event(msg):
+    try:
+        os.makedirs(os.path.join(BASE_DIR, "audits", "logs"), exist_ok=True)
+        with open(os.path.join(BASE_DIR, "audits", "logs", "events.log"), "a") as f:
+            f.write("%d %s\n" % (int(time.time()), msg))
+    except OSError:
+        pass
 
-            self.send_response(200)
-            self.end_headers()
-            self.wfile.write(b"""
-            <html><body style="background:#0f172a;color:white;padding:40px;">
-            <h2>Login</h2>
-            <form method="POST" action="/login">
-            <input name="username"><br><br>
-            <input name="password" type="password"><br><br>
-            <button>Login</button>
-            </form></body></html>
-            """)
-            return
 
-        if path.startswith("/governance"):
-            if not user:
-                self.send_response(302)
-                self.send_header("Location", "/")
-                self.end_headers()
-                return
-
-        if path.startswith("/runtime") or path.startswith("/audits"):
-            if not user:
-                self.send_response(401)
-                self.end_headers()
-                return
-
-        return super().do_GET()
-
-    def do_POST(self):
-        if self.path == "/login":
-            length = int(self.headers.get("Content-Length",0))
-            data = self.rfile.read(length).decode()
-            f = parse_qs(data)
-
-            u = f.get("username",[""])[0]
-            p = f.get("password",[""])[0]
-
-            if u in USERS and USERS[u]["password_hash"] == hash_pw(p):
-                sid = create_session(u)
-                self.send_response(302)
-                self.send_header("Location", f"/?sid={sid}")
-                self.end_headers()
-                return
-
-            self.send_response(200)
-            self.end_headers()
-            self.wfile.write(b"Invalid login")
-
-if __name__ == "__main__":
-    print("Stable server running on http://127.0.0.1:8080")
-    ThreadingHTTPServer(("0.0.0.0",PORT),H).serve_forever()
-
-# --- THRESHOLD LOGIC ---
 WARNING_THRESHOLD = 1
 CRITICAL_THRESHOLD = 3
+
 
 def compute_level(drift_count):
     if drift_count >= CRITICAL_THRESHOLD:
@@ -161,131 +179,135 @@ def compute_level(drift_count):
         return "warning"
     return "stable"
 
-# --- ESCALATION BINDING ---
-def write_escalation(count):
-    try:
-        with open("runtime/escalation/escalation.json","w") as f:
-            f.write(json.dumps({"count": count}))
-    except Exception:
-        pass
 
 def bind_escalation(drift_count):
-    if drift_count >= CRITICAL_THRESHOLD:
-        write_escalation(1)
-    else:
-        write_escalation(0)
-
-# --- ROLE-BASED VIEW (header) ---
-def role_header(user):
-    role = USERS.get(user,{}).get("role","viewer")
-    return role
-
-# --- AUDIT LOGGING ---
-def log_event(msg):
     try:
-        with open("audits/logs/events.log","a") as f:
-            f.write(f"{int(time.time())} {msg}\n")
-    except Exception:
+        with open(os.path.join(BASE_DIR, "runtime", "escalation", "escalation.json"), "w") as f:
+            f.write(json.dumps({"count": 1 if drift_count >= CRITICAL_THRESHOLD else 0}))
+    except OSError:
         pass
 
-# --- ROLE-BASED ACCESS CONTROL ---
 
-USER_ROLES = {
-    "admin": "audit",
-    "cto": "cto",
-    "cfo": "cfo"
-}
-
-def get_user_role(session_id):
-    user = sessions.get(session_id)
-    return USER_ROLES.get(user, None)
-
-def require_role(handler, allowed_roles):
-    session_id = handler.get_cookie("session_id")
-    role = get_user_role(session_id)
-
-    if role not in allowed_roles:
-        handler.send_response(403)
-        handler.end_headers()
-        handler.wfile.write(b"Forbidden: insufficient role")
-        return False
-    return True
+LOGIN_PAGE = b"""
+<html><body style="background:#0f172a;color:white;padding:40px;">
+<h2>Login</h2>
+<form method="POST" action="/login">
+<input name="username"><br><br>
+<input name="password" type="password"><br><br>
+<button>Login</button>
+</form></body></html>
+"""
 
 
-# --- PROTECTED ROUTES EXAMPLE ---
+class H(SimpleHTTPRequestHandler):
 
-def handle_metrics(handler):
-    if not require_role(handler, ["cfo","audit","cto"]): return
-    handler.serve_file("telemetry/metrics.log")
+    def _send(self, code, body=b"", ctype="text/plain", extra=()):
+        self.send_response(code)
+        if body:
+            self.send_header("Content-Type", ctype)
+            self.send_header("Content-Length", str(len(body)))
+        for key, value in extra:
+            self.send_header(key, value)
+        self.end_headers()
+        if body:
+            self.wfile.write(body)
 
-def handle_logs(handler):
-    if not require_role(handler, ["cto","audit"]): return
-    handler.serve_file("runtime/logs/auth.log")
+    def do_GET(self):
+        path = urlparse(self.path).path
 
-def handle_escalation(handler):
-    if not require_role(handler, ["audit"]): return
-    handler.serve_file("runtime/escalation/escalation.json")
+        # Stop Authority: a STOP file halts requests.
+        if stop_authority_active():
+            self._send(423, b"STOP AUTHORITY ACTIVE")
+            return
+
+        # Existing behavior: run the enforcement check on each GET.
+        subprocess.call(
+            [sys.executable, os.path.join(BASE_DIR, "runtime", "enforce.py")],
+            cwd=BASE_DIR,
+        )
+
+        user = get_user(self)
+
+        if path == "/audits/logs/events.log":
+            if not user:
+                self._send(401)
+                return
+            if user_role(user) != "admin":
+                self._send(403, b"Forbidden: insufficient role")
+                return
+            try:
+                with open(os.path.join(BASE_DIR, "audits", "logs", "events.log"), "rb") as f:
+                    data = f.read()[-5000:]
+            except OSError:
+                self._send(404)
+                return
+            self._send(200, data)
+            return
+
+        if path == "/logout":
+            drop_session(cookie_sid(self))
+            self._send(302, extra=[("Location", "/"), ("Set-Cookie", cookie_header("", 0))])
+            return
+
+        log_event("REQUEST RECEIVED")
+
+        try:
+            with open(os.path.join(BASE_DIR, "runtime", "drift", "drift.json")) as f:
+                dcount = json.load(f).get("count", 0)
+            bind_escalation(dcount)
+            log_event("DRIFT %s LEVEL %s" % (dcount, compute_level(dcount)))
+        except (OSError, ValueError):
+            pass
+
+        if path == "/":
+            if user:
+                self.path = "/governance/dashboard.html"
+                return super().do_GET()
+            self._send(200, LOGIN_PAGE, "text/html")
+            return
+
+        if path.startswith("/governance") and not user:
+            self._send(302, extra=[("Location", "/")])
+            return
+
+        if (path.startswith("/runtime") or path.startswith("/audits")) and not user:
+            self._send(401)
+            return
+
+        return super().do_GET()
+
+    def do_POST(self):
+        if stop_authority_active():
+            self._send(423, b"STOP AUTHORITY ACTIVE")
+            return
+        if urlparse(self.path).path != "/login":
+            self._send(404)
+            return
+        try:
+            length = int(self.headers.get("Content-Length", 0))
+        except ValueError:
+            length = 0
+        if length <= 0 or length > 4096:
+            self._send(400, b"Bad request")
+            return
+        form = parse_qs(self.rfile.read(length).decode("utf-8", "replace"))
+        username = form.get("username", [""])[0]
+        password = form.get("password", [""])[0]
+
+        record = USERS.get(username)
+        if record and verify_password(password, record.get("password_hash", "")):
+            sid = create_session(username)
+            log_event("LOGIN OK")
+            self._send(302, extra=[("Location", "/"), ("Set-Cookie", cookie_header(sid))])
+            return
+
+        log_event("LOGIN FAILED")
+        time.sleep(0.5)
+        self._send(401, b"Invalid login")
 
 
-# --- JWT AUTH + EXPIRY + AUDIT BINDING ---
-import jwt, datetime, json
-
-SECRET_KEY = "CHANGE_THIS_SECRET"  # replace with secure value
-
-def generate_token(user):
-    payload = {
-        "user": user,
-        "exp": datetime.datetime.utcnow() + datetime.timedelta(hours=1)
-    }
-    return jwt.encode(payload, SECRET_KEY, algorithm="HS256")
-
-def verify_token(handler):
-    token = handler.headers.get("Authorization")
-    if not token:
-        return None
-    try:
-        decoded = jwt.decode(token, SECRET_KEY, algorithms=["HS256"])
-        return decoded["user"]
-    except jwt.ExpiredSignatureError:
-        return None
-    except Exception:
-        return None
-
-def audit_log(handler, user, action):
-    entry = {
-        "time": datetime.datetime.utcnow().isoformat(),
-        "user": user,
-        "action": action,
-        "path": handler.path,
-        "ip": handler.client_address[0]
-    }
-    with open("runtime/logs/audit.log", "a") as f:
-        f.write(json.dumps(entry) + "\n")
-
-def require_jwt(handler, allowed_roles, action):
-    user = verify_token(handler)
-    role = USER_ROLES.get(user)
-
-    if user is None or role not in allowed_roles:
-        handler.send_response(401)
-        handler.end_headers()
-        handler.wfile.write(b"Unauthorized")
-        return None
-
-    audit_log(handler, user, action)
-    return user
-
-# --- EXAMPLE PROTECTED ENDPOINTS ---
-
-def handle_metrics(handler):
-    if not require_jwt(handler, ["cfo","cto","audit"], "view_metrics"): return
-    handler.serve_file("telemetry/metrics.log")
-
-def handle_logs(handler):
-    if not require_jwt(handler, ["cto","audit"], "view_logs"): return
-    handler.serve_file("runtime/logs/auth.log")
-
-def handle_escalation(handler):
-    if not require_jwt(handler, ["audit"], "view_escalation"): return
-    handler.serve_file("runtime/escalation/escalation.json")
-
+if __name__ == "__main__":
+    if len(sys.argv) >= 3 and sys.argv[1] == "--set-user":
+        sys.exit(set_user(sys.argv[2], sys.argv[3] if len(sys.argv) > 3 else "viewer"))
+    print("Sandbox server running on http://%s:%d" % (HOST, PORT))
+    ThreadingHTTPServer((HOST, PORT), H).serve_forever()
