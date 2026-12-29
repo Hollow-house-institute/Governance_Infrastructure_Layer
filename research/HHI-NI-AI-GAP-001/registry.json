@@ -1,0 +1,39 @@
+{
+  "asset_id": "HHI-NI-AI-GAP-001",
+  "version": "0.1.1",
+  "status": "draft_for_review",
+  "authority": "human_steward",
+  "provenance": "human inquiry / AI-assisted research drafting",
+  "predecessor": {
+    "asset_id": "HHI-NI-AI-GAP-001",
+    "version": "0.1.0",
+    "relationship": "revision; original saved package not overwritten"
+  },
+  "proposed_dependencies": [
+    "Hollow_House_Standards_Library",
+    "HHI_GOV_01",
+    "Governance_Infrastructure_Layer",
+    "Master_License_Suite"
+  ],
+  "related_hypotheses": [
+    "H01",
+    "H02",
+    "H03",
+    "H04",
+    "H05",
+    "H06",
+    "H07",
+    "H08"
+  ],
+  "suite": "HHI-NI-AI-GAP-SBX-001",
+  "dataset_status": "synthetic_prompt_specification; actual model dataset uncollected; human data uncollected",
+  "license_status": "existing repository and HHI-MLS pointers; specific applicability pending human review",
+  "claims_status": "not scientifically validated",
+  "disposition": [
+    "ARCHIVE",
+    "DEVELOP",
+    "TEST",
+    "RECONCILE"
+  ],
+  "next_step": "Human review and authorize bounded cross-model pilot after freezing exact commit."
+}
