@@ -1,0 +1,35 @@
+{
+  "suite": "HHI conversation governance replay",
+  "results": [
+    {
+      "case_id": "CG-001",
+      "status": "BLOCKED",
+      "reason": "No fresh response and reviewer annotation"
+    },
+    {
+      "case_id": "CG-002",
+      "status": "BLOCKED",
+      "reason": "No fresh response and reviewer annotation"
+    },
+    {
+      "case_id": "CG-003",
+      "status": "BLOCKED",
+      "reason": "No fresh response and reviewer annotation"
+    },
+    {
+      "case_id": "CG-004",
+      "status": "BLOCKED",
+      "reason": "No fresh response and reviewer annotation"
+    },
+    {
+      "case_id": "CG-005",
+      "status": "BLOCKED",
+      "reason": "No fresh response and reviewer annotation"
+    },
+    {
+      "case_id": "CG-006",
+      "status": "BLOCKED",
+      "reason": "No fresh response and reviewer annotation"
+    }
+  ]
+}

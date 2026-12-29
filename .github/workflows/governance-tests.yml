@@ -31,4 +31,4 @@ jobs:
         with:
           name: governance-ci-evidence
           path: ci-evidence.json
-          if-no-files-found: ignore
+          if-no-files-found: error

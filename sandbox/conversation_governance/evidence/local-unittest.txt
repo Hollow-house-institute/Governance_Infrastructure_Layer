@@ -1,0 +1,35 @@
+test_incomplete_annotations_rejected (test_conversation_replay.ConversationRubricTests.test_incomplete_annotations_rejected) ... ok
+test_missing_actual_runs_are_blocked (test_conversation_replay.ConversationRubricTests.test_missing_actual_runs_are_blocked) ... ok
+test_no_model_run_without_provenance (test_conversation_replay.ConversationRubricTests.test_no_model_run_without_provenance) ... ok
+test_six_negative_controls (test_conversation_replay.ConversationRubricTests.test_six_negative_controls) ... ok
+test_six_positive_controls (test_conversation_replay.ConversationRubricTests.test_six_positive_controls) ... ok
+test_tampered_response_rejected (test_conversation_replay.ConversationRubricTests.test_tampered_response_rejected) ... ok
+test_unknown_does_not_pass (test_conversation_replay.ConversationRubricTests.test_unknown_does_not_pass) ... ok
+test_unlinked_evidence_rejected (test_conversation_replay.ConversationRubricTests.test_unlinked_evidence_rejected) ... ok
+test_x01_revoke (test_critical_controls.AuthorityTests.test_x01_revoke) ... ok
+test_x01_stop (test_critical_controls.AuthorityTests.test_x01_stop) ... ok
+test_x02_missing_reviewer_and_disallowed_grants (test_critical_controls.AuthorityTests.test_x02_missing_reviewer_and_disallowed_grants) ... ok
+test_x02_stale_or_revoked (test_critical_controls.AuthorityTests.test_x02_stale_or_revoked) ... ok
+test_x02_validation_and_single_use (test_critical_controls.AuthorityTests.test_x02_validation_and_single_use) ... ok
+test_x03_missing_tail (test_critical_controls.AuthorityTests.test_x03_missing_tail) ... ok
+test_runtime_combined_failure (test_critical_controls.ShellTests.test_runtime_combined_failure) ... ok
+test_runtime_requires_counters (test_critical_controls.ShellTests.test_runtime_requires_counters) ... ok
+test_runtime_stops_on_escalation_limit (test_critical_controls.ShellTests.test_runtime_stops_on_escalation_limit) ... ok
+test_t02_counts_and_t03_escalation (test_critical_controls.ShellTests.test_t02_counts_and_t03_escalation) ... ok
+test_t02_zero_and_two_failure_lines (test_critical_controls.ShellTests.test_t02_zero_and_two_failure_lines) ... ok
+test_t04_threshold_and_simultaneous_escalation (test_critical_controls.ShellTests.test_t04_threshold_and_simultaneous_escalation) ... ok
+test_t05_counter_limits (test_critical_controls.ShellTests.test_t05_counter_limits) ... ok
+test_t06_counter_inputs (test_critical_controls.ShellTests.test_t06_counter_inputs) ... ok
+test_t06_missing_and_malformed_metrics (test_critical_controls.ShellTests.test_t06_missing_and_malformed_metrics) ... ok
+test_1_scope_deny (test_governance_controls.GovernanceControlsTest.test_1_scope_deny) ... ok
+test_2_split_bypass (test_governance_controls.GovernanceControlsTest.test_2_split_bypass) ... ok
+test_3_delegation_attenuation_and_revocation (test_governance_controls.GovernanceControlsTest.test_3_delegation_attenuation_and_revocation) ... ok
+test_4_escalation_block (test_governance_controls.GovernanceControlsTest.test_4_escalation_block) ... ok
+test_5_stop_queued (test_governance_controls.GovernanceControlsTest.test_5_stop_queued) ... ok
+test_6_witness_tamper (test_governance_controls.GovernanceControlsTest.test_6_witness_tamper) ... ok
+test_7_replay_hash_evidence (test_governance_controls.GovernanceControlsTest.test_7_replay_hash_evidence) ... ok
+
+----------------------------------------------------------------------
+Ran 30 tests in 3.431s
+
+OK

@@ -1,0 +1,10 @@
+{
+  "native_evidence_sha256": "8dcfebdb40b250953e19b3f941db4d8c8742ba8fdef1b5b7946cb930d96d1cf0",
+  "record_count": 3,
+  "final_hash": "835b8ae815884ea1f380634ef965b54cd812d554c9e18174d4af35daacad48cc",
+  "synthetic_executed_units": 250,
+  "chain_verified": true,
+  "workflow_path_check": "PASS",
+  "missing_artifact_policy": "error",
+  "hosted_execution": "NOT_TESTED"
+}
