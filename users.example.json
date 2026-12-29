@@ -1,0 +1,10 @@
+{
+  "example-admin": {
+    "password_hash": "scrypt$16384$8$1$REPLACE_WITH_RANDOM_SALT_HEX$REPLACE_WITH_SCRYPT_HASH_HEX",
+    "role": "admin"
+  },
+  "example-viewer": {
+    "password_hash": "scrypt$16384$8$1$REPLACE_WITH_RANDOM_SALT_HEX$REPLACE_WITH_SCRYPT_HASH_HEX",
+    "role": "viewer"
+  }
+}
