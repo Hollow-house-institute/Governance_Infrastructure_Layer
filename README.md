@@ -71,6 +71,19 @@ Governance Telemetry records runtime health and control events, including drift,
 
 Accountability binds an action or resolution to a specific responsible human. Missing, ambiguous, or diffused accountability prevents restoration and leaves the system in an unresolved governance state.
 
+## Sandbox server users
+
+`users.json` is a local file and is not stored in git. Copy the example, then set each password with the server helper so the store contains salted scrypt hashes:
+
+```bash
+cp users.example.json users.json
+python3 governance_server.py --set-user example-admin admin
+python3 governance_server.py --set-user example-viewer viewer
+python3 governance_server.py
+```
+
+`--set-user` replaces the placeholder `password_hash` values from `users.example.json`. You can keep the real store outside the repository by setting `HHI_USERS_FILE` to that path. The example file uses fake placeholder hashes only.
+
 ## Start here
 
 - New visitor: read [HOW_TO_GET_CONTROL_OF_AI.md](HOW_TO_GET_CONTROL_OF_AI.md), then [START_HERE.md](START_HERE.md) for the five-minute path.
